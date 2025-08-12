@@ -1,0 +1,845 @@
+/* --- Basic Resets & Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ensures padding and border are included in element's total width and height */
+}
+
+html {
+    height: 100%; /* Ensure html takes full height of viewport for sticky positioning */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern, readable font */
+    line-height: 1.6;
+    color: #333; /* Dark gray for good readability */
+    background-color: #f4f7f6; /* Light, soft background */
+    height: 100%; /* Ensure body takes full height of html */
+    display: flex; /* Make body a flex container for full page layouts */
+    flex-direction: column; /* Stack its direct children vertically */
+}
+
+a {
+    text-decoration: none; /* Remove underline from links */
+    color: inherit; /* Inherit color from parent for standard links */
+}
+
+/* --- Utility Classes for Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth hover effects */
+}
+
+.btn-primary {
+    background-color: #007bff; /* A nice blue for primary actions */
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+.btn-login {
+    background-color: transparent; /* Login can be a transparent link */
+    color: #007bff; /* Blue text */
+    border: 2px solid #007bff; /* Blue border */
+    margin-right: 10px; /* Space from signup button */
+}
+
+.btn-login:hover {
+    background-color: #007bff;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-signup {
+    background-color: #28a745; /* Green for signup (a clear action) */
+    color: #fff;
+    border: none;
+}
+
+.btn-signup:hover {
+    background-color: #218838; /* Darker green on hover */
+    transform: translateY(-2px);
+}
+
+/* --- Header Section Styling (for index.php) --- */
+.main-header {
+    display: flex; /* Use Flexbox for layout */
+    justify-content: space-between; /* Puts logo on left, nav on right */
+    align-items: center; /* Vertically aligns items in the center */
+    padding: 15px 5%; /* Padding around content */
+    background-color: #fff; /* White background for header */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+    position: sticky; /* Makes header stick to top on scroll */
+    top: 0;
+    z-index: 1000; /* Ensures header is on top of other content */
+}
+
+.main-header .logo h1 {
+    font-size: 28px;
+    color: #007bff; /* Match blue with buttons */
+}
+
+.main-header .main-nav {
+    display: flex;
+    gap: 15px; /* Space between nav items */
+}
+
+/* --- Hero Section Styling (for index.php) --- */
+.hero-section {
+    display: flex; /* Use Flexbox to lay out content and image side-by-side */
+    flex-direction: column; /* Default to column for small screens */
+    align-items: center; /* Center items horizontally in column layout */
+    text-align: center; /* Center text in column layout */
+    padding: 80px 5%; /* Generous padding top/bottom, 5% left/right */
+    min-height: 80vh; /* Make sure it takes up most of the viewport height */
+    background: linear-gradient(135deg, #e0f2f7, #c1e4f4); /* Soft gradient background */
+    overflow: hidden; /* Prevent image overflow */
+}
+
+.hero-content {
+    max-width: 700px; /* Limit content width for readability */
+    margin-bottom: 40px; /* Space between content and image on small screens */
+}
+
+.hero-content h1 {
+    font-size: 48px; /* Large, impactful headline */
+    color: #0a2d4a; /* Darker blue/grey for headline */
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 20px; /* Readable paragraph text */
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 600px; /* Limit image size for larger screens */
+    border-radius: 10px; /* Slightly rounded corners for the image container */
+    overflow: hidden; /* Ensures image respects border-radius */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+}
+
+.hero-image img {
+    width: 100%; /* Make image fill its container */
+    height: auto; /* Maintain aspect ratio */
+    display: block; /* Remove extra space below image */
+}
+
+/* --- Features Section Styling (for index.php) --- */
+.features-section {
+    padding: 80px 5%; /* Consistent padding */
+    background-color: #f9f9f9; /* Slightly different background to differentiate */
+    text-align: center;
+}
+
+.features-section h2 {
+    font-size: 36px;
+    color: #0a2d4a;
+    margin-bottom: 50px;
+}
+
+.features-grid {
+    display: grid; /* Use CSS Grid for a flexible layout */
+    grid-template-columns: 1fr; /* Default to one column on small screens */
+    gap: 40px; /* Space between grid items */
+    max-width: 1200px;
+    margin: 0 auto; /* Center the grid */
+}
+
+.feature-item {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* A bit more pronounced shadow */
+    transition: transform 0.3s ease; /* Hover effect */
+}
+
+.feature-item:hover {
+    transform: translateY(-5px); /* Lift effect on hover */
+}
+
+.feature-item img {
+    width: 80px; /* Size for icons */
+    height: 80px;
+    margin-bottom: 20px;
+}
+
+.feature-item h3 {
+    font-size: 24px;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.feature-item p {
+    font-size: 16px;
+    color: #666;
+}
+
+/* --- Modal Styling (for index.php) --- */
+.modal {
+    display: none; /* Hidden by default - THIS IS CRUCIAL! */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.6); /* Black w/ opacity - for the overlay */
+    justify-content: center; /* Center horizontally (requires display: flex) */
+    align-items: center; /* Center vertically (requires display: flex) */
+    backdrop-filter: blur(5px); /* Optional: blur background for modern feel */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto; /* For older browsers / fallback for centering */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    max-width: 500px; /* Max width for the modal box */
+    width: 90%; /* Responsive width */
+    text-align: center;
+    animation: fadeIn 0.3s ease-out; /* Simple fade-in animation */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-content h2 {
+    font-size: 30px;
+    color: #0a2d4a;
+    margin-bottom: 25px;
+}
+
+.close-button {
+    color: #aaa;
+    float: right; /* Position to the top right */
+    font-size: 35px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Form Group Styling within Modals */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left; /* Align labels/inputs left */
+}
+
+.form-group label {
+    display: block; /* Make label take full width */
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 16px;
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box; /* Include padding in width */
+    transition: border-color 0.3s ease;
+}
+
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group input[type="text"]:focus {
+    border-color: #007bff; /* Highlight on focus */
+    outline: none; /* Remove default outline */
+}
+
+.modal-content .btn {
+    width: 100%; /* Make buttons full width in modal */
+    padding: 15px;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.modal-switch-text {
+    margin-top: 20px;
+    font-size: 15px;
+    color: #666;
+}
+
+.modal-switch-text a {
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.modal-switch-text a:hover {
+    text-decoration: underline;
+}
+
+/* --- Dashboard Header Styling (for dashboard.php) --- */
+.logged-in-header {
+    background-color: #0a2d4a; /* Darker blue for a more substantial feel */
+    color: #fff;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logged-in-header .logo h1 {
+    margin: 0;
+}
+
+.logged-in-header .logo h1 a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 28px;
+}
+
+.user-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Space between nav items */
+}
+
+.user-greeting {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.user-nav .nav-item {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.user-nav .nav-item:hover {
+    color: #ffd700; /* Gold/yellow for hover */
+}
+
+.user-nav .btn-signup { /* Reusing the signup button style for Log Out */
+    background-color: #ff4c4c; /* Red for logout/danger action */
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    text-transform: none; /* Override uppercase if btn has it */
+}
+
+.user-nav .btn-signup:hover {
+    background-color: #e60000;
+}
+
+/* --- Dashboard Main Layout (for dashboard.php) --- */
+.dashboard-main {
+    display: flex;
+    min-height: calc(100vh - 70px); /* Adjust height based on header height */
+    background-color: #f0f2f5; /* Light grey background for dashboard */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #fff;
+    padding: 30px 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 1px solid #eee; /* Subtle separator */
+}
+
+.user-profile {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    width: 100%;
+}
+
+.user-profile .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #007bff; /* Accent border */
+}
+
+.user-profile h3 {
+    font-size: 20px;
+    color: #0a2d4a;
+    margin-bottom: 5px;
+}
+
+.user-profile .user-level {
+    font-size: 14px;
+    color: #666;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.sidebar-nav li {
+    margin-bottom: 10px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: #333;
+    text-decoration: none;
+    font-size: 17px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-nav a i {
+    margin-right: 10px;
+    font-size: 18px;
+    color: #007bff; /* Icon color */
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background-color: #e6f2ff; /* Light blue background for active/hover */
+    color: #007bff;
+}
+
+.sidebar-nav a.active i {
+    color: #007bff; /* Keep active icon color consistent */
+}
+
+.dashboard-content {
+    flex-grow: 1; /* Take remaining space */
+    padding: 40px;
+    overflow-y: auto; /* Enable scrolling if content overflows */
+}
+
+/* --- Quick Stats Grid (for dashboard.php) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.stat-card .stat-icon {
+    font-size: 45px;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.stat-card h4 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.stat-card .stat-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0a2d4a;
+}
+
+/* --- Current Learning Path Section (for dashboard.php) --- */
+.current-path-section {
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 40px;
+}
+
+.current-path-section h2 {
+    font-size: 28px;
+    color: #0a2d4a;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.path-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.path-item {
+    background-color: #f8f8f8; /* Lighter background for individual items */
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Push button to bottom */
+}
+
+.path-item h4 {
+    font-size: 20px;
+    color: #0a2d4a;
+    margin-bottom: 10px;
+}
+
+.path-item p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.progress-bar-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    display: block; /* Ensure it takes full width */
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden; /* Ensures the inner bar stays rounded */
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #28a745; /* Green for progress */
+    border-radius: 10px;
+    width: 0%; /* Will be set dynamically by PHP/JS */
+    transition: width 0.5s ease-in-out;
+}
+
+.path-item .btn-small {
+    padding: 8px 20px;
+    font-size: 15px;
+    align-self: flex-start; /* Align button to start of item */
+    margin-top: auto; /* Push button to the bottom if content is uneven */
+}
+
+.add-new-goal {
+    border: 2px dashed #ccc; /* Dashed border for visual cue */
+    background-color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.add-new-goal:hover {
+    background-color: #e8e8e8;
+    border-color: #007bff;
+}
+
+.add-new-goal .add-goal-icon {
+    font-size: 60px;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+/* --- Motivational Quote Section (for dashboard.php) --- */
+.motivational-quote-section {
+    background-color: #e6f7ff; /* Light blue background for emphasis */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    margin-bottom: 40px;
+    border-left: 5px solid #007bff; /* Accent border */
+}
+
+.motivational-quote-section .quote {
+    font-size: 22px;
+    font-style: italic;
+    color: #0a2d4a;
+    margin-bottom: 10px;
+}
+
+.motivational-quote-section .quote-author {
+    font-size: 16px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* --- Footer Styling (add to both index.php and dashboard.php as needed) --- */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    margin-top: auto; /* Push footer to the bottom if body is flex column */
+}
+
+/* --- Responsive Adjustments for Main Page (index.php) --- */
+@media (min-width: 768px) {
+    .hero-section {
+        flex-direction: row; /* Switch to row layout on larger screens */
+        text-align: left; /* Align text left in row layout */
+        justify-content: center; /* Center content horizontally */
+        gap: 50px; /* Space between content and image */
+        padding: 100px 5%; /* More padding for larger screens */
+    }
+
+    .hero-content {
+        margin-bottom: 0; /* Remove bottom margin when in row layout */
+        flex: 1; /* Allow content to take available space */
+    }
+
+    .hero-image {
+        flex: 1; /* Allow image to take available space */
+        max-width: none; /* Remove max-width constraint for flex growth */
+    }
+
+    .hero-content h1 {
+        font-size: 60px; /* Even larger headline on big screens */
+    }
+
+    .hero-content p {
+        font-size: 22px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-header,
+    .hero-section,
+    .features-section { /* Apply consistent padding to all main sections */
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 columns on large screens */
+    }
+}
+
+/* --- Responsive Adjustments for Dashboard (dashboard.php) --- */
+@media (max-width: 992px) {
+    .dashboard-main {
+        flex-direction: column; /* Stack sidebar and content */
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+        flex-direction: row; /* Make sidebar items horizontal */
+        justify-content: space-around;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .user-profile {
+        display: none; /* Hide detailed user profile on smaller screens */
+    }
+
+    .sidebar-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar-nav li {
+        margin-bottom: 0;
+    }
+
+    .sidebar-nav a {
+        padding: 10px 15px;
+        font-size: 15px;
+    }
+
+    .sidebar-nav a i {
+        margin-right: 5px;
+        font-size: 16px;
+    }
+
+    .dashboard-content {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logged-in-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 5%;
+    }
+
+    .logged-in-header .logo h1 {
+        font-size: 24px;
+    }
+
+    .user-nav {
+        gap: 15px;
+        font-size: 15px;
+    }
+
+    .user-greeting {
+        font-size: 16px;
+    }
+
+    .stats-grid,
+    .path-items-grid {
+        grid-template-columns: 1fr; /* Stack all cards/items on very small screens */
+    }
+
+    .motivational-quote-section .quote {
+        font-size: 18px;
+    }
+}
+
+/* --- New Dashboard Sections --- */
+.dashboard-section {
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 40px;
+}
+
+.dashboard-section h2 {
+    font-size: 28px;
+    color: #0a2d4a;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Styles for recommended course cards */
+.path-item.recommended-course {
+    background-color: #e8f4f8; /* Light blue background */
+    border: 1px solid #cce7f0;
+    cursor: pointer; /* Indicate it's clickable */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.path-item.recommended-course:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.path-item.recommended-course .progress-bar-label {
+    color: #007bff; /* Use primary color for labels */
+    font-weight: bold;
+}
+
+/* Styles for activity feed */
+.activity-items-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Stack on small screens */
+    gap: 20px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.activity-item:last-child {
+    border-bottom: none; /* No border for the last item */
+}
+
+.activity-item:hover {
+    background-color: #f9f9f9;
+}
+
+.activity-item .activity-icon {
+    font-size: 28px;
+    color: #28a745; /* Green for activity */
+    flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.activity-item p {
+    margin: 0;
+    flex-grow: 1;
+    font-size: 16px;
+    color: #444;
+}
+
+.activity-item strong {
+    color: #0a2d4a;
+}
+
+.activity-item .activity-date {
+    font-size: 13px;
+    color: #888;
+    flex-shrink: 0;
+}
+
+/* Adjust media queries for new sections if needed */
+@media (min-width: 768px) {
+    .activity-items-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on medium screens */
+    }
+}
+
+@media (min-width: 1024px) {
+    .activity-items-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns on large screens */
+    }
+}
+
+/* Small adjustment for the sidebar 'My Goals' link to match active style when modal is conceptually open */
+.sidebar-nav a.define-new-goal-btn:hover,
+.sidebar-nav a.define-new-goal-btn:focus {
+    background-color: #e6f2ff; /* Light blue background for active/hover */
+    color: #007bff;
+}
